@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Anniversary 🤍</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Musik -->
+  <audio id="bg-music" loop>
+    <source src="music/lagu.mp3" type="audio/mpeg">
+  </audio>
+  <button class="music-btn" onclick="toggleMusic()">🎵 Play Music</button>
+
+  <!-- ========== INDEX SECTION ========== -->
+  <section id="index-section" class="page active">
+    <div class="slideshow-container">
+      <!-- Slide 1 -->
+      <div class="slide active" style="background-image: url('images/sakura.png');">
+        <div class="text-box">
+          <h1>Happy Anniversary 🤍</h1>
+          <p>Anata to issho de ureshii yo 🌸</p>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="slide" style="background-image: url('images/momen.jpg');">
+        <div class="text-box">
+          <h1>Kawaii ne~ 😍</h1>
+          <p>Itsumo egao de arigatou 💕</p>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="slide" style="background-image: url('images/japan.png');">
+        <div class="text-box">
+          <h1>Mari gapai masa depan bersama ✨</h1>
+          <p>Nihon e issho ni ikou</p>
+        </div>
+      </div>
+
+      <!-- Slide 4 -->
+      <div class="slide" style="background-image: url('images/fuji.png');">
+        <div class="text-box">
+          <h1>Aishiteru 💕</h1>
+          <p>Issho ni mirai e susumou 🤍</p>
+        </div>
+      </div>
+
+      <!-- Slide 5 -->
+      <div class="slide" style="background-image: url('images/tokyo.png');">
+        <div class="text-box">
+          <h1>Zutto issho ni ❤️</h1>
+          <p>Kore kara mo yoroshiku ne~ 🌙</p>
+        </div>
+      </div>
+
+      <!-- Navigasi -->
+      <a class="prev" onclick="prevSlide()">❮</a>
+      <a class="next" onclick="nextSlide()">❯</a>
+
+      <!-- Indicator -->
+      <div class="dots">
+        <span class="dot active" onclick="currentSlide(0)"></span>
+        <span class="dot" onclick="currentSlide(1)"></span>
+        <span class="dot" onclick="currentSlide(2)"></span>
+        <span class="dot" onclick="currentSlide(3)"></span>
+        <span class="dot" onclick="currentSlide(4)"></span>
+      </div>
+    </div>
+
+    <!-- Tombol menuju halaman penutup -->
+    <div class="to-final">
+      <button onclick="showFinal()">Go to Surprise 🎁</button>
+    </div>
+  </section>
+
+  <!-- ========== FINAL SECTION ========== -->
+  <!-- ========== FINAL SECTION ========== -->
+  <section id="final-section" class="page final-page" style="display:none;">
+    <!-- Video Background -->
+    <video autoplay muted loop playsinline class="bg-video">
+      <source src="images/japan.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+
+    <div class="final-message">
+      <h1>Hontouni aishiteru yo 🤍</h1>
+      <p>Kore kara mo zutto issho ni ne</p>
+      <p>Happy Anniversary sayangku ❤️</p>
+    </div>
+
+    <!-- Tombol kembali -->
+    <div class="back-home">
+      <button onclick="showIndex()">⬅ Back to Start</button>
+    </div>
+
+    <!-- Efek hati -->
+    <div class="hearts"></div>
+  </section>
+
+
+  <script src="script.js"></script>
+  <script>
+    // Navigasi antar section
+    const indexSection = document.getElementById('index-section');
+    const finalSection = document.getElementById('final-section');
+
+    function showFinal() {
+      indexSection.style.display = 'none';
+      finalSection.style.display = 'flex';
+    }
+
+    function showIndex() {
+      finalSection.style.display = 'none';
+      indexSection.style.display = 'block';
+    }
+
+    // Efek hati (khusus final)
+    const heartsContainer = document.querySelector('.hearts');
+    function createHeart() {
+      if (finalSection.style.display === 'none') return;
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (2 + Math.random() * 3) + 's';
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }
+    setInterval(createHeart, 300);
+  </script>
+</body>
+
+</html>
